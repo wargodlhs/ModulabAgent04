@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>구구단 출력기</title>
+  <style>
+    body {
+      font-family: "Malgun Gothic", sans-serif;
+      background: #f4f6fb;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+      width: 100%;
+      max-width: 360px;
+    }
+    h1 { margin-top: 0; font-size: 24px; text-align: center; }
+    .input-row { display: flex; gap: 8px; }
+    input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #4a6cf7;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #3a58d6; }
+    .error { color: #d33; margin-top: 12px; min-height: 20px; }
+    ul { list-style: none; padding: 0; margin: 16px 0 0; }
+    li {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eee;
+      font-size: 18px;
+    }
+    li:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>구구단 출력기</h1>
+    <div class="input-row">
+      <input type="number" id="dan" placeholder="단을 입력하세요 (예: 7)">
+      <button id="btn">출력</button>
+    </div>
+    <div class="error" id="error"></div>
+    <ul id="result"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById("dan");
+    const result = document.getElementById("result");
+    const error = document.getElementById("error");
+
+    function printGugudan() {
+      const dan = Number(input.value);
+      result.innerHTML = "";
+      error.textContent = "";
+
+      if (input.value.trim() === "" || !Number.isInteger(dan)) {
+        error.textContent = "정수를 입력해 주세요.";
+        return;
+      }
+
+      for (let i = 1; i <= 9; i++) {
+        const li = document.createElement("li");
+        li.textContent = `${dan} × ${i} = ${dan * i}`;
+        result.appendChild(li);
+      }
+    }
+
+    document.getElementById("btn").addEventListener("click", printGugudan);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") printGugudan();
+    });
+  </script>
+</body>
+</html>
